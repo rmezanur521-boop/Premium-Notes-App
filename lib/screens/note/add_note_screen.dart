@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
 import '../../core/constants/app_strings.dart';
 import '../../core/constants/app_text_styles.dart';
@@ -61,12 +60,15 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Created ${_formattedNow()}', style: AppTextStyles.caption),
+              Text(
+                'Created ${_formattedNow()}',
+                style: AppTextStyles.caption(context),
+              ),
               const SizedBox(height: AppDimensions.spaceM),
               TextFormField(
                 controller: _titleController,
                 textCapitalization: TextCapitalization.sentences,
-                style: AppTextStyles.cardTitle,
+                style: AppTextStyles.cardTitle(context),
                 decoration: const InputDecoration(
                   labelText: AppStrings.titleHint,
                   prefixIcon: Icon(Icons.title_rounded),
@@ -102,8 +104,9 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(AppDimensions.buttonRadius),
+                          borderRadius: BorderRadius.circular(
+                            AppDimensions.buttonRadius,
+                          ),
                         ),
                       ),
                       child: const Text(AppStrings.cancelButton),
@@ -124,8 +127,9 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
                               ),
                             )
                           : const Icon(Icons.check_rounded),
-                      label:
-                          Text(_isSaving ? 'Saving...' : AppStrings.saveButton),
+                      label: Text(
+                        _isSaving ? 'Saving...' : AppStrings.saveButton,
+                      ),
                     ),
                   ),
                 ],

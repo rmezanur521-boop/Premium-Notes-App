@@ -3,7 +3,6 @@ import '../core/constants/app_colors.dart';
 import '../core/constants/app_dimensions.dart';
 import '../core/constants/app_strings.dart';
 
-/// Rounded search input used at the top of the Home screen.
 class NotesSearchBar extends StatelessWidget {
   final TextEditingController controller;
   final ValueChanged<String> onChanged;
@@ -22,29 +21,49 @@ class NotesSearchBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final fillColor = isDark ? AppColors.darkSurface : AppColors.surface;
+    final shadowColor =
+        isDark ? AppColors.cardShadowDark : AppColors.cardShadowLight;
+    const pillRadius = BorderRadius.all(Radius.circular(100));
 
     return Row(
       children: [
         Expanded(
           child: Container(
+            clipBehavior: Clip.antiAlias, // <-- এই লাইনটা যোগ করা হয়েছে
             decoration: BoxDecoration(
               color: fillColor,
-              borderRadius: BorderRadius.circular(AppDimensions.chipRadius),
+              borderRadius: pillRadius,
+              border: isDark
+                  ? Border.all(color: Colors.white.withOpacity(0.06))
+                  : null,
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.cardShadow,
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
+                    color: shadowColor,
+                    blurRadius: 14,
+                    offset: const Offset(0, 5)),
               ],
             ),
             child: TextField(
               controller: controller,
               onChanged: onChanged,
+              style: TextStyle(
+                  color: isDark
+                      ? AppColors.darkTextPrimary
+                      : AppColors.textPrimary),
               decoration: InputDecoration(
                 hintText: AppStrings.searchHint,
-                prefixIcon: const Icon(Icons.search_rounded,
-                    color: AppColors.textSecondary),
+                hintStyle: TextStyle(
+                  color:
+                      isDark ? AppColors.darkTextSecondary : AppColors.textHint,
+                ),
+                prefixIcon: Icon(
+                  Icons.search_rounded,
+                  color: isDark
+                      ? AppColors.darkTextSecondary
+                      : AppColors.textSecondary,
+                ),
+                filled: true,
+                fillColor: fillColor,
                 border: InputBorder.none,
                 enabledBorder: InputBorder.none,
                 focusedBorder: InputBorder.none,
@@ -55,22 +74,29 @@ class NotesSearchBar extends StatelessWidget {
         ),
         const SizedBox(width: AppDimensions.spaceS),
         Container(
+          clipBehavior: Clip.antiAlias, // <-- এই লাইনটাও যোগ করা হয়েছে
           decoration: BoxDecoration(
             color: isFilterActive ? AppColors.primary : fillColor,
-            borderRadius: BorderRadius.circular(AppDimensions.chipRadius),
+            borderRadius: pillRadius,
+            border: (!isFilterActive && isDark)
+                ? Border.all(color: Colors.white.withOpacity(0.06))
+                : null,
             boxShadow: [
               BoxShadow(
-                color: AppColors.cardShadow,
-                blurRadius: 12,
-                offset: const Offset(0, 4),
-              ),
+                  color: shadowColor,
+                  blurRadius: 14,
+                  offset: const Offset(0, 5)),
             ],
           ),
           child: IconButton(
             onPressed: onFilterTap,
             icon: Icon(
               Icons.tune_rounded,
-              color: isFilterActive ? Colors.white : AppColors.textSecondary,
+              color: isFilterActive
+                  ? Colors.white
+                  : (isDark
+                      ? AppColors.darkTextSecondary
+                      : AppColors.textSecondary),
             ),
           ),
         ),

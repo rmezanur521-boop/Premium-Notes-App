@@ -13,6 +13,10 @@ class AppColors {
   static const Color background = Color(0xFFF7F7FC);
   static const Color surface = Colors.white;
   static const Color cardShadow = Color(0x1A6C5CE7);
+  
+   // Card shadow — adaptive for light/dark
+  static const Color cardShadowLight = Color(0x1F6C5CE7);
+  static const Color cardShadowDark = Color(0x80000000);
 
   static const Color textPrimary = Color(0xFF2D3436);
   static const Color textSecondary = Color(0xFF636E72);

@@ -9,6 +9,7 @@ import '../../models/note_model.dart';
 import '../../services/note_service.dart';
 import '../../widgets/confirm_delete_dialog.dart';
 import 'edit_note_screen.dart';
+import 'package:share_plus/share_plus.dart';
 
 /// Full-screen read view of a single note: full text, both timestamps,
 /// and Edit / Delete / Share actions.
@@ -39,15 +40,11 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
     }
   }
 
-  void _share() {
-    // Placeholder for share functionality (e.g. via share_plus package).
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: const Text('Share feature coming soon'),
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      ),
-    );
+  Future<void> _share() async {
+    final note = widget.note;
+    final shareText = '${note.title}\n\n${note.description}';
+
+    await Share.share(shareText, subject: note.title);
   }
 
   @override
@@ -60,10 +57,13 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
         actions: [
           IconButton(onPressed: _share, icon: const Icon(Icons.share_outlined)),
           IconButton(
-              onPressed: _goToEdit, icon: const Icon(Icons.edit_outlined)),
+            onPressed: _goToEdit,
+            icon: const Icon(Icons.edit_outlined),
+          ),
           IconButton(
-              onPressed: _delete,
-              icon: const Icon(Icons.delete_outline_rounded)),
+            onPressed: _delete,
+            icon: const Icon(Icons.delete_outline_rounded),
+          ),
         ],
       ),
       body: SingleChildScrollView(
@@ -76,16 +76,22 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
                 if (note.isPinned)
                   const Padding(
                     padding: EdgeInsets.only(right: 8),
-                    child: Icon(Icons.push_pin_rounded,
-                        color: AppColors.pinned, size: 20),
+                    child: Icon(
+                      Icons.push_pin_rounded,
+                      color: AppColors.pinned,
+                      size: 20,
+                    ),
                   ),
                 if (note.isFavorite)
-                  const Icon(Icons.favorite_rounded,
-                      color: AppColors.favorite, size: 20),
+                  const Icon(
+                    Icons.favorite_rounded,
+                    color: AppColors.favorite,
+                    size: 20,
+                  ),
               ],
             ),
             const SizedBox(height: AppDimensions.spaceS),
-            Text(note.title, style: AppTextStyles.heading1),
+            Text(note.title, style: AppTextStyles.heading1(context)),
             const SizedBox(height: AppDimensions.spaceM),
             Container(
               width: double.infinity,
@@ -96,17 +102,21 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
               ),
               child: Text(
                 note.description.isEmpty ? 'No description' : note.description,
-                style:
-                    AppTextStyles.bodyText.copyWith(fontSize: 15, height: 1.6),
+                style: AppTextStyles.bodyText(
+                  context,
+                ).copyWith(fontSize: 15, height: 1.6),
               ),
             ),
             const SizedBox(height: AppDimensions.spaceL),
             _InfoRow(
-                label: AppStrings.createdLabel, value: _fmt(note.createdDate)),
+              label: AppStrings.createdLabel,
+              value: _fmt(note.createdDate),
+            ),
             const SizedBox(height: AppDimensions.spaceS),
             _InfoRow(
-                label: AppStrings.updatedLabel,
-                value: _fmt(note.lastUpdatedDate)),
+              label: AppStrings.updatedLabel,
+              value: _fmt(note.lastUpdatedDate),
+            ),
           ],
         ),
       ),
@@ -123,11 +133,19 @@ class _InfoRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(Icons.access_time_rounded, size: 16, color: AppColors.textHint),
+        Icon(
+          Icons.access_time_rounded,
+          size: 16,
+          color: AppTextStyles.hintColor(context),
+        ),
         const SizedBox(width: 8),
-        Text('$label: ', style: AppTextStyles.caption),
-        Text(value,
-            style: AppTextStyles.caption.copyWith(fontWeight: FontWeight.w600)),
+        Text('$label: ', style: AppTextStyles.caption(context)),
+        Text(
+          value,
+          style: AppTextStyles.caption(
+            context,
+          ).copyWith(fontWeight: FontWeight.w600),
+        ),
       ],
     );
   }

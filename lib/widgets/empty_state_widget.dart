@@ -4,8 +4,6 @@ import '../core/constants/app_dimensions.dart';
 import '../core/constants/app_strings.dart';
 import '../core/constants/app_text_styles.dart';
 
-/// Shown on the Home screen when there are no notes to display
-/// (either the box is empty, or a search/filter returned nothing).
 class EmptyStateWidget extends StatelessWidget {
   final String? title;
   final String? subtitle;
@@ -30,7 +28,7 @@ class EmptyStateWidget extends StatelessWidget {
               width: 96,
               height: 96,
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.08),
+                color: AppColors.primary.withOpacity(0.1),
                 shape: BoxShape.circle,
               ),
               child: Icon(icon, size: 42, color: AppColors.primary),
@@ -38,13 +36,13 @@ class EmptyStateWidget extends StatelessWidget {
             const SizedBox(height: AppDimensions.spaceL),
             Text(
               title ?? AppStrings.emptyTitle,
-              style: AppTextStyles.heading2,
+              style: AppTextStyles.heading2(context),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: AppDimensions.spaceS),
             Text(
               subtitle ?? AppStrings.emptySubtitle,
-              style: AppTextStyles.bodyText,
+              style: AppTextStyles.bodyText(context),
               textAlign: TextAlign.center,
             ),
           ],

@@ -6,9 +6,6 @@ import '../core/constants/app_dimensions.dart';
 import '../core/constants/app_text_styles.dart';
 import '../models/note_model.dart';
 
-/// Premium note card shown in the Home list.
-/// Tapping opens the detail screen; pin/favorite icons toggle inline;
-/// edit/delete are exposed via a trailing popup menu.
 class NoteCard extends StatelessWidget {
   final Note note;
   final VoidCallback onTap;
@@ -40,20 +37,26 @@ class NoteCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final cardColor = isDark ? AppColors.darkSurface : AppColors.surface;
-    final titleStyle = isDark
-        ? AppTextStyles.cardTitle.copyWith(color: AppColors.darkTextPrimary)
-        : AppTextStyles.cardTitle;
+    final shadowColor = isDark
+        ? AppColors.cardShadowDark
+        : AppColors.cardShadowLight;
 
     return Container(
       margin: const EdgeInsets.only(bottom: AppDimensions.spaceM),
       decoration: BoxDecoration(
         color: cardColor,
         borderRadius: BorderRadius.circular(AppDimensions.cardRadius),
+        // Subtle border in dark mode gives the card a defined edge so it
+        // doesn't visually merge into the background.
+        border: isDark
+            ? Border.all(color: Colors.white.withOpacity(0.07))
+            : null,
         boxShadow: [
           BoxShadow(
-            color: AppColors.cardShadow,
-            blurRadius: 16,
-            offset: const Offset(0, 6),
+            color: shadowColor,
+            blurRadius: 20,
+            spreadRadius: isDark ? 0 : -2,
+            offset: const Offset(0, 8),
           ),
         ],
       ),
@@ -71,14 +74,17 @@ class NoteCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     if (note.isPinned) ...[
-                      const Icon(Icons.push_pin_rounded,
-                          size: 16, color: AppColors.pinned),
+                      const Icon(
+                        Icons.push_pin_rounded,
+                        size: 16,
+                        color: AppColors.pinned,
+                      ),
                       const SizedBox(width: 6),
                     ],
                     Expanded(
                       child: Text(
                         note.title,
-                        style: titleStyle,
+                        style: AppTextStyles.cardTitle(context),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -93,20 +99,23 @@ class NoteCard extends StatelessWidget {
                         size: AppDimensions.iconS,
                         color: note.isFavorite
                             ? AppColors.favorite
-                            : AppColors.textHint,
+                            : AppTextStyles.hintColor(context),
                       ),
                     ),
                     PopupMenuButton<String>(
-                      icon: const Icon(Icons.more_vert_rounded,
-                          color: AppColors.textHint),
+                      icon: Icon(
+                        Icons.more_vert_rounded,
+                        color: AppTextStyles.hintColor(context),
+                      ),
                       onSelected: (value) {
                         if (value == 'edit') onEdit();
                         if (value == 'delete') onDelete();
                         if (value == 'pin') onTogglePin();
                       },
                       shape: RoundedRectangleBorder(
-                        borderRadius:
-                            BorderRadius.circular(AppDimensions.inputRadius),
+                        borderRadius: BorderRadius.circular(
+                          AppDimensions.inputRadius,
+                        ),
                       ),
                       itemBuilder: (context) => [
                         PopupMenuItem(
@@ -115,22 +124,30 @@ class NoteCard extends StatelessWidget {
                         ),
                         const PopupMenuItem(value: 'edit', child: Text('Edit')),
                         const PopupMenuItem(
-                            value: 'delete', child: Text('Delete')),
+                          value: 'delete',
+                          child: Text('Delete'),
+                        ),
                       ],
                     ),
                   ],
                 ),
                 if (note.description.isNotEmpty) ...[
                   const SizedBox(height: 6),
-                  Text(_shortDescription, style: AppTextStyles.bodyText),
+                  Text(
+                    _shortDescription,
+                    style: AppTextStyles.bodyText(context),
+                  ),
                 ],
                 const SizedBox(height: AppDimensions.spaceS),
                 Row(
                   children: [
-                    const Icon(Icons.access_time_rounded,
-                        size: 13, color: AppColors.textHint),
+                    Icon(
+                      Icons.access_time_rounded,
+                      size: 13,
+                      color: AppTextStyles.hintColor(context),
+                    ),
                     const SizedBox(width: 4),
-                    Text(_formattedDate, style: AppTextStyles.caption),
+                    Text(_formattedDate, style: AppTextStyles.caption(context)),
                   ],
                 ),
               ],

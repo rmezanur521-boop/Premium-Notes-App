@@ -17,7 +17,7 @@ class SettingsScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(AppDimensions.screenPadding),
         children: [
-          Text('Appearance', style: AppTextStyles.heading2),
+          Text('Appearance', style: AppTextStyles.heading2(context)),
           const SizedBox(height: AppDimensions.spaceS),
           ValueListenableBuilder<ThemeMode>(
             valueListenable: ThemeController.themeMode,
@@ -59,7 +59,7 @@ class SettingsScreen extends StatelessWidget {
             },
           ),
           const SizedBox(height: AppDimensions.spaceL),
-          Text('General', style: AppTextStyles.heading2),
+          Text('General', style: AppTextStyles.heading2(context)),
           const SizedBox(height: AppDimensions.spaceS),
           Container(
             decoration: BoxDecoration(
@@ -88,8 +88,9 @@ class SettingsScreen extends StatelessWidget {
                       context: context,
                       builder: (context) => AlertDialog(
                         shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(AppDimensions.cardRadius),
+                          borderRadius: BorderRadius.circular(
+                            AppDimensions.cardRadius,
+                          ),
                         ),
                         title: const Text(AppStrings.privacyPolicy),
                         content: const Text(
@@ -107,10 +108,13 @@ class SettingsScreen extends StatelessWidget {
                   },
                 ),
                 const Divider(height: 1),
-                const ListTile(
-                  leading: Icon(Icons.numbers_rounded),
-                  title: Text(AppStrings.appVersion),
-                  trailing: Text('1.0.0', style: AppTextStyles.caption),
+                ListTile(
+                  leading: const Icon(Icons.numbers_rounded),
+                  title: const Text(AppStrings.appVersion),
+                  trailing: Text(
+                    '1.0.0',
+                    style: AppTextStyles.caption(context),
+                  ),
                 ),
               ],
             ),

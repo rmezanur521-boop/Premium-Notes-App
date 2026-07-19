@@ -5,7 +5,6 @@ import '../../core/constants/app_strings.dart';
 import '../../core/constants/app_text_styles.dart';
 import '../home_screen.dart';
 
-/// Animated splash screen shown briefly on app launch.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -26,8 +25,10 @@ class _SplashScreenState extends State<SplashScreen>
       vsync: this,
       duration: const Duration(milliseconds: 900),
     );
-    _scaleAnim =
-        CurvedAnimation(parent: _controller, curve: Curves.easeOutBack);
+    _scaleAnim = CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeOutBack,
+    );
     _fadeAnim = CurvedAnimation(parent: _controller, curve: Curves.easeIn);
     _controller.forward();
 
@@ -63,8 +64,9 @@ class _SplashScreenState extends State<SplashScreen>
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  width: 100,
-                  height: 100,
+                  width: 110,
+                  height: 110,
+                  padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(28),
@@ -76,18 +78,26 @@ class _SplashScreenState extends State<SplashScreen>
                       ),
                     ],
                   ),
-                  child: const Icon(Icons.sticky_note_2_rounded,
-                      color: AppColors.primary, size: 48),
+                  // App-এর নিজস্ব logo — flutter_launcher_icons-এর জন্য
+                  // ব্যবহৃত একই ফাইল এখানেও দেখানো হচ্ছে।
+                  child: Image.asset(
+                    AppStrings.appLogoPath,
+                    fit: BoxFit.contain,
+                  ),
                 ),
                 const SizedBox(height: 20),
                 Text(
                   AppStrings.appName,
-                  style: AppTextStyles.heading1.copyWith(color: Colors.white),
+                  style: AppTextStyles.heading1(
+                    context,
+                  ).copyWith(color: Colors.white),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   AppStrings.appTagline,
-                  style: AppTextStyles.bodyText.copyWith(color: Colors.white70),
+                  style: AppTextStyles.bodyText(
+                    context,
+                  ).copyWith(color: Colors.white70),
                 ),
               ],
             ),

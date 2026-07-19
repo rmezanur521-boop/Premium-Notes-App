@@ -4,8 +4,6 @@ import '../core/constants/app_dimensions.dart';
 import '../core/constants/app_strings.dart';
 import '../core/constants/app_text_styles.dart';
 
-/// Shows a rounded confirmation dialog before deleting a note.
-/// Returns true if the user confirmed deletion.
 Future<bool?> showConfirmDeleteDialog(BuildContext context, String noteTitle) {
   return showDialog<bool>(
     context: context,
@@ -25,16 +23,22 @@ Future<bool?> showConfirmDeleteDialog(BuildContext context, String noteTitle) {
                 color: AppColors.danger.withOpacity(0.1),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.delete_outline_rounded,
-                  color: AppColors.danger, size: 30),
+              child: const Icon(
+                Icons.delete_outline_rounded,
+                color: AppColors.danger,
+                size: 30,
+              ),
             ),
             const SizedBox(height: AppDimensions.spaceM),
-            Text(AppStrings.deleteTitle, style: AppTextStyles.heading2),
+            Text(
+              AppStrings.deleteTitle,
+              style: AppTextStyles.heading2(context),
+            ),
             const SizedBox(height: AppDimensions.spaceS),
             Text(
               '"$noteTitle"\n${AppStrings.deleteMessage}',
               textAlign: TextAlign.center,
-              style: AppTextStyles.bodyText,
+              style: AppTextStyles.bodyText(context),
             ),
             const SizedBox(height: AppDimensions.spaceL),
             Row(
@@ -45,8 +49,9 @@ Future<bool?> showConfirmDeleteDialog(BuildContext context, String noteTitle) {
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
-                        borderRadius:
-                            BorderRadius.circular(AppDimensions.buttonRadius),
+                        borderRadius: BorderRadius.circular(
+                          AppDimensions.buttonRadius,
+                        ),
                       ),
                     ),
                     child: const Text(AppStrings.cancelButton),
@@ -60,8 +65,9 @@ Future<bool?> showConfirmDeleteDialog(BuildContext context, String noteTitle) {
                       backgroundColor: AppColors.danger,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
-                        borderRadius:
-                            BorderRadius.circular(AppDimensions.buttonRadius),
+                        borderRadius: BorderRadius.circular(
+                          AppDimensions.buttonRadius,
+                        ),
                       ),
                     ),
                     child: const Text(AppStrings.deleteConfirm),

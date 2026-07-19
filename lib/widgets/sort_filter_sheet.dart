@@ -49,6 +49,7 @@ class _SortFilterSheetState extends State<SortFilterSheet> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bgColor = isDark ? AppColors.darkSurface : AppColors.surface;
+    final chipUnselectedTextColor = AppTextStyles.secondaryColor(context);
 
     return Container(
       padding: EdgeInsets.only(
@@ -76,7 +77,7 @@ class _SortFilterSheetState extends State<SortFilterSheet> {
             ),
           ),
           const SizedBox(height: AppDimensions.spaceL),
-          Text('Filter', style: AppTextStyles.heading2),
+          Text('Filter', style: AppTextStyles.heading2(context)),
           const SizedBox(height: AppDimensions.spaceM),
           Wrap(
             spacing: AppDimensions.spaceS,
@@ -89,11 +90,12 @@ class _SortFilterSheetState extends State<SortFilterSheet> {
                 onSelected: (_) => setState(() => _filter = f),
                 selectedColor: AppColors.primary,
                 labelStyle: TextStyle(
-                  color: selected ? Colors.white : AppColors.textSecondary,
+                  color: selected ? Colors.white : chipUnselectedTextColor,
                   fontWeight: FontWeight.w600,
                 ),
-                backgroundColor:
-                    isDark ? AppColors.darkBackground : AppColors.background,
+                backgroundColor: isDark
+                    ? AppColors.darkBackground
+                    : AppColors.background,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(AppDimensions.chipRadius),
                   side: BorderSide.none,
@@ -102,7 +104,7 @@ class _SortFilterSheetState extends State<SortFilterSheet> {
             }).toList(),
           ),
           const SizedBox(height: AppDimensions.spaceL),
-          Text('Sort By', style: AppTextStyles.heading2),
+          Text('Sort By', style: AppTextStyles.heading2(context)),
           const SizedBox(height: AppDimensions.spaceM),
           Wrap(
             spacing: AppDimensions.spaceS,
@@ -115,11 +117,12 @@ class _SortFilterSheetState extends State<SortFilterSheet> {
                 onSelected: (_) => setState(() => _sort = s),
                 selectedColor: AppColors.primary,
                 labelStyle: TextStyle(
-                  color: selected ? Colors.white : AppColors.textSecondary,
+                  color: selected ? Colors.white : chipUnselectedTextColor,
                   fontWeight: FontWeight.w600,
                 ),
-                backgroundColor:
-                    isDark ? AppColors.darkBackground : AppColors.background,
+                backgroundColor: isDark
+                    ? AppColors.darkBackground
+                    : AppColors.background,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(AppDimensions.chipRadius),
                   side: BorderSide.none,

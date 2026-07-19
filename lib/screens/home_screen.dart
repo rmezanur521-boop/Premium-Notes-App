@@ -61,23 +61,23 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _goToAddNote() async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const AddNoteScreen()),
-    );
+    await Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => const AddNoteScreen()));
     _loadNotes();
   }
 
   Future<void> _goToEditNote(Note note) async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => EditNoteScreen(note: note)),
-    );
+    await Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => EditNoteScreen(note: note)));
     _loadNotes();
   }
 
   Future<void> _goToDetail(Note note) async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => NoteDetailScreen(note: note)),
-    );
+    await Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => NoteDetailScreen(note: note)));
     _loadNotes();
   }
 
@@ -91,8 +91,9 @@ class _HomeScreenState extends State<HomeScreen> {
         SnackBar(
           content: const Text('Note deleted'),
           behavior: SnackBarBehavior.floating,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
         ),
       );
     }
@@ -113,10 +114,8 @@ class _HomeScreenState extends State<HomeScreen> {
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
-      builder: (_) => SortFilterSheet(
-        currentSort: _sortType,
-        currentFilter: _filterType,
-      ),
+      builder: (_) =>
+          SortFilterSheet(currentSort: _sortType, currentFilter: _filterType),
     );
 
     if (result != null) {
@@ -136,7 +135,8 @@ class _HomeScreenState extends State<HomeScreen> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(
-              horizontal: AppDimensions.screenPadding),
+            horizontal: AppDimensions.screenPadding,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -144,21 +144,28 @@ class _HomeScreenState extends State<HomeScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(AppStrings.homeTitle, style: AppTextStyles.heading1),
+                  Text(
+                    AppStrings.homeTitle,
+                    style: AppTextStyles.heading1(context),
+                  ),
                   Row(
                     children: [
                       StatsBadge(
-                          totalCount: NoteService.instance.totalNotesCount),
+                        totalCount: NoteService.instance.totalNotesCount,
+                      ),
                       const SizedBox(width: AppDimensions.spaceS),
                       IconButton(
                         onPressed: () {
                           Navigator.of(context).push(
                             MaterialPageRoute(
-                                builder: (_) => const SettingsScreen()),
+                              builder: (_) => const SettingsScreen(),
+                            ),
                           );
                         },
-                        icon: const Icon(Icons.settings_outlined,
-                            color: AppColors.textSecondary),
+                        icon: const Icon(
+                          Icons.settings_outlined,
+                          color: AppColors.textSecondary,
+                        ),
                       ),
                     ],
                   ),
@@ -196,8 +203,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             final note = _notes[index];
                             return TweenAnimationBuilder<double>(
                               tween: Tween(begin: 0, end: 1),
-                              duration:
-                                  Duration(milliseconds: 250 + (index * 40)),
+                              duration: Duration(
+                                milliseconds: 250 + (index * 40),
+                              ),
                               curve: Curves.easeOut,
                               builder: (context, value, child) => Opacity(
                                 opacity: value,

@@ -2,6 +2,7 @@
 class AppStrings {
   AppStrings._();
 
+  static const String appLogoPath = 'assets/icon/note_logo.png';
   static const String appName = 'Premium Notes';
   static const String appTagline = 'Capture your thoughts beautifully';
 

@@ -24,8 +24,9 @@ class _EditNoteScreenState extends State<EditNoteScreen> {
   void initState() {
     super.initState();
     _titleController = TextEditingController(text: widget.note.title);
-    _descriptionController =
-        TextEditingController(text: widget.note.description);
+    _descriptionController = TextEditingController(
+      text: widget.note.description,
+    );
   }
 
   @override
@@ -70,7 +71,7 @@ class _EditNoteScreenState extends State<EditNoteScreen> {
               TextFormField(
                 controller: _titleController,
                 textCapitalization: TextCapitalization.sentences,
-                style: AppTextStyles.cardTitle,
+                style: AppTextStyles.cardTitle(context),
                 decoration: const InputDecoration(
                   labelText: AppStrings.titleHint,
                   prefixIcon: Icon(Icons.title_rounded),
@@ -101,11 +102,14 @@ class _EditNoteScreenState extends State<EditNoteScreen> {
                         height: 18,
                         width: 18,
                         child: CircularProgressIndicator(
-                            strokeWidth: 2, color: Colors.white),
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
                       )
                     : const Icon(Icons.check_rounded),
-                label:
-                    Text(_isSaving ? 'Updating...' : AppStrings.updateButton),
+                label: Text(
+                  _isSaving ? 'Updating...' : AppStrings.updateButton,
+                ),
               ),
             ],
           ),

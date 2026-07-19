@@ -1,4 +1,6 @@
+# =====================================================
 # Miscellaneous
+# =====================================================
 *.class
 *.log
 *.pyc
@@ -12,34 +14,113 @@
 .swiftpm/
 migrate_working_dir/
 
-# IntelliJ related
+# =====================================================
+# IntelliJ / Android Studio related
+# =====================================================
 *.iml
 *.ipr
 *.iws
 .idea/
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
+# =====================================================
+# VS Code
+# TEAM NOTE: .vscode/ is commented out on purpose.
+# If both teammates use VS Code and want to SHARE debug
+# configs (launch.json) and recommended extensions
+# (extensions.json), keep this commented and commit
+# .vscode/launch.json + .vscode/extensions.json manually.
+# If either teammate has personal/local settings in
+# .vscode/settings.json that shouldn't be shared, add
+# that specific file below instead of the whole folder.
+# =====================================================
 #.vscode/
+.vscode/settings.json
 
-# Flutter/Dart/Pub related
+# =====================================================
+# Flutter / Dart / Pub related
+# =====================================================
 **/doc/api/
 **/ios/Flutter/.last_build_id
 .dart_tool/
+.flutter-plugins
 .flutter-plugins-dependencies
 .pub-cache/
 .pub/
 /build/
 /coverage/
 
-# Symbolication related
-app.*.symbols
+# TEAM NOTE: pubspec.lock is intentionally NOT ignored.
+# For APPLICATIONS (not packages/plugins), pubspec.lock
+# MUST be committed so both teammates and CI build with
+# the exact same dependency versions. Do not add it here.
 
-# Obfuscation related
+# =====================================================
+# Symbolication / Obfuscation related
+# =====================================================
+app.*.symbols
 app.*.map.json
 
-# Android Studio will place build artifacts here
+# =====================================================
+# Android related
+# =====================================================
 /android/app/debug
 /android/app/profile
 /android/app/release
+/android/.gradle/
+/android/captures/
+/android/gradlew
+/android/gradlew.bat
+/android/local.properties
+/android/**/GeneratedPluginRegistrant.java
+
+# TEAM NOTE: local.properties contains each developer's
+# LOCAL Android SDK path (sdk.dir) — this is machine
+# specific and WILL break your teammate's build if
+# committed. Always ignored.
+
+# Keystore / signing files — NEVER commit these.
+# Each teammate (or CI secrets) should hold these locally.
+android/app/*.jks
+android/app/*.keystore
+android/key.properties
+
+# =====================================================
+# iOS related
+# =====================================================
+/ios/Flutter/Generated.xcconfig
+/ios/Flutter/flutter_export_environment.sh
+/ios/Pods/
+/ios/.symlinks/
+/ios/Runner.xcworkspace/xcuserdata/
+/ios/Runner.xcodeproj/xcuserdata/
+/ios/Runner.xcodeproj/project.xcworkspace/xcuserdata/
+**/xcuserdata/
+*.mode1v3
+*.mode2v3
+*.moved-aside
+*.pbxuser
+*.perspectivev3
+
+# TEAM NOTE: Podfile.lock is intentionally NOT ignored
+# (same reasoning as pubspec.lock) — keep it committed
+# if the team builds for iOS, so both devs resolve the
+# same CocoaPods versions.
+
+# =====================================================
+# Environment / Secrets
+# TEAM NOTE: if you later add API keys, Firebase config,
+# or any secret, put them in a git-ignored file and share
+# via a secure channel (not git) — e.g.:
+# =====================================================
+.env
+.env.*
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+
+# =====================================================
+# Generated launcher icons backup (optional)
+# flutter_launcher_icons overwrites platform icon folders
+# directly — those ARE committed (they're the real app
+# icons), so nothing to ignore there. Only ignore the tool's
+# temp cache if any is produced locally.
+# =====================================================

@@ -5,8 +5,6 @@ import '../../core/constants/app_dimensions.dart';
 import '../../core/constants/app_strings.dart';
 import '../../core/constants/app_text_styles.dart';
 
-/// Represents one team member. Kept as a simple data class so the
-/// team list below can be edited later without touching the UI code.
 class TeamMember {
   final String name;
   final String studentId;
@@ -21,18 +19,19 @@ class TeamMember {
   });
 }
 
-/// EDIT THIS LIST to update team member info — the UI is fully dynamic.
 const List<TeamMember> teamMembers = [
   TeamMember(
-      name: 'Member Name 1',
-      studentId: 'ID-0001',
-      role: 'Developer',
-      email: 'member1@example.com'),
+    name: 'Member Name 1',
+    studentId: 'ID-0001',
+    role: 'Developer',
+    email: 'member1@example.com',
+  ),
   TeamMember(
-      name: 'Member Name 2',
-      studentId: 'ID-0002',
-      role: 'Designer',
-      email: 'member2@example.com'),
+    name: 'Member Name 2',
+    studentId: 'ID-0002',
+    role: 'Designer',
+    email: 'member2@example.com',
+  ),
   TeamMember(name: 'Member Name 3', studentId: 'ID-0003', role: 'Tester'),
 ];
 
@@ -49,26 +48,27 @@ class AboutScreen extends StatelessWidget {
           Center(
             child: Column(
               children: [
-                Container(
-                  width: 88,
-                  height: 88,
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [AppColors.primary, AppColors.primaryDark],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    borderRadius: BorderRadius.circular(24),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(24),
+                  child: Image.asset(
+                    AppStrings.appLogoPath,
+                    width: 88,
+                    height: 88,
+                    fit: BoxFit.cover,
                   ),
-                  child: const Icon(Icons.sticky_note_2_rounded,
-                      color: Colors.white, size: 40),
                 ),
                 const SizedBox(height: AppDimensions.spaceM),
-                Text(AppStrings.appName, style: AppTextStyles.heading1),
+                Text(
+                  AppStrings.appName,
+                  style: AppTextStyles.heading1(context),
+                ),
                 const SizedBox(height: 4),
-                Text(AppStrings.appTagline, style: AppTextStyles.bodyText),
+                Text(
+                  AppStrings.appTagline,
+                  style: AppTextStyles.bodyText(context),
+                ),
                 const SizedBox(height: 4),
-                Text('Version 1.0.0', style: AppTextStyles.caption),
+                Text('Version 1.0.0', style: AppTextStyles.caption(context)),
               ],
             ),
           ),
@@ -78,13 +78,15 @@ class AboutScreen extends StatelessWidget {
             child: Column(
               children: const [
                 _InfoTile(
-                    icon: Icons.flutter_dash_rounded,
-                    label: 'Flutter SDK',
-                    value: '3.x'),
+                  icon: Icons.flutter_dash_rounded,
+                  label: 'Flutter SDK',
+                  value: '3.x',
+                ),
                 _InfoTile(
-                    icon: Icons.storage_rounded,
-                    label: 'Local Database',
-                    value: 'Hive'),
+                  icon: Icons.storage_rounded,
+                  label: 'Local Database',
+                  value: 'Hive',
+                ),
               ],
             ),
           ),
@@ -98,7 +100,7 @@ class AboutScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppDimensions.spaceM),
-          Text(AppStrings.teamTitle, style: AppTextStyles.heading2),
+          Text(AppStrings.teamTitle, style: AppTextStyles.heading2(context)),
           const SizedBox(height: AppDimensions.spaceS),
           ...teamMembers.map((member) => _TeamMemberCard(member: member)),
         ],
@@ -114,17 +116,30 @@ class _SectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(AppDimensions.cardPadding),
       decoration: BoxDecoration(
         color: Theme.of(context).cardTheme.color,
         borderRadius: BorderRadius.circular(AppDimensions.cardRadius),
+        border: isDark
+            ? Border.all(color: Colors.white.withOpacity(0.07))
+            : null,
+        boxShadow: [
+          BoxShadow(
+            color: isDark
+                ? AppColors.cardShadowDark
+                : AppColors.cardShadowLight,
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: AppTextStyles.cardTitle),
+          Text(title, style: AppTextStyles.cardTitle(context)),
           const SizedBox(height: AppDimensions.spaceS),
           child,
         ],
@@ -137,8 +152,11 @@ class _InfoTile extends StatelessWidget {
   final IconData icon;
   final String label;
   final String value;
-  const _InfoTile(
-      {required this.icon, required this.label, required this.value});
+  const _InfoTile({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -148,10 +166,13 @@ class _InfoTile extends StatelessWidget {
         children: [
           Icon(icon, size: AppDimensions.iconM, color: AppColors.primary),
           const SizedBox(width: AppDimensions.spaceS),
-          Expanded(child: Text(label, style: AppTextStyles.bodyText)),
-          Text(value,
-              style:
-                  AppTextStyles.bodyText.copyWith(fontWeight: FontWeight.w600)),
+          Expanded(child: Text(label, style: AppTextStyles.bodyText(context))),
+          Text(
+            value,
+            style: AppTextStyles.bodyText(
+              context,
+            ).copyWith(fontWeight: FontWeight.w600),
+          ),
         ],
       ),
     );
@@ -164,22 +185,37 @@ class _TeamMemberCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       margin: const EdgeInsets.only(bottom: AppDimensions.spaceS),
       padding: const EdgeInsets.all(AppDimensions.cardPadding),
       decoration: BoxDecoration(
         color: Theme.of(context).cardTheme.color,
         borderRadius: BorderRadius.circular(AppDimensions.cardRadius),
+        border: isDark
+            ? Border.all(color: Colors.white.withOpacity(0.07))
+            : null,
+        boxShadow: [
+          BoxShadow(
+            color: isDark
+                ? AppColors.cardShadowDark
+                : AppColors.cardShadowLight,
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
       ),
       child: Row(
         children: [
           CircleAvatar(
             radius: 24,
-            backgroundColor: AppColors.primary.withOpacity(0.1),
+            backgroundColor: AppColors.primary.withOpacity(0.12),
             child: Text(
               member.name.isNotEmpty ? member.name[0].toUpperCase() : '?',
               style: const TextStyle(
-                  color: AppColors.primary, fontWeight: FontWeight.w700),
+                color: AppColors.primary,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
           const SizedBox(width: AppDimensions.spaceM),
@@ -187,13 +223,18 @@ class _TeamMemberCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(member.name, style: AppTextStyles.cardTitle),
-                Text('${member.role} • ${member.studentId}',
-                    style: AppTextStyles.caption),
+                Text(member.name, style: AppTextStyles.cardTitle(context)),
+                Text(
+                  '${member.role} • ${member.studentId}',
+                  style: AppTextStyles.caption(context),
+                ),
                 if (member.email != null)
-                  Text(member.email!,
-                      style: AppTextStyles.caption
-                          .copyWith(color: AppColors.primary)),
+                  Text(
+                    member.email!,
+                    style: AppTextStyles.caption(
+                      context,
+                    ).copyWith(color: AppColors.primary),
+                  ),
               ],
             ),
           ),
