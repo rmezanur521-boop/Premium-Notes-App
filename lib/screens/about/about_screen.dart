@@ -1,0 +1,204 @@
+import 'package:flutter/material.dart';
+
+import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_dimensions.dart';
+import '../../core/constants/app_strings.dart';
+import '../../core/constants/app_text_styles.dart';
+
+/// Represents one team member. Kept as a simple data class so the
+/// team list below can be edited later without touching the UI code.
+class TeamMember {
+  final String name;
+  final String studentId;
+  final String role;
+  final String? email;
+
+  const TeamMember({
+    required this.name,
+    required this.studentId,
+    required this.role,
+    this.email,
+  });
+}
+
+/// EDIT THIS LIST to update team member info — the UI is fully dynamic.
+const List<TeamMember> teamMembers = [
+  TeamMember(
+      name: 'Member Name 1',
+      studentId: 'ID-0001',
+      role: 'Developer',
+      email: 'member1@example.com'),
+  TeamMember(
+      name: 'Member Name 2',
+      studentId: 'ID-0002',
+      role: 'Designer',
+      email: 'member2@example.com'),
+  TeamMember(name: 'Member Name 3', studentId: 'ID-0003', role: 'Tester'),
+];
+
+class AboutScreen extends StatelessWidget {
+  const AboutScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text(AppStrings.aboutTitle)),
+      body: ListView(
+        padding: const EdgeInsets.all(AppDimensions.screenPadding),
+        children: [
+          Center(
+            child: Column(
+              children: [
+                Container(
+                  width: 88,
+                  height: 88,
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [AppColors.primary, AppColors.primaryDark],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: const Icon(Icons.sticky_note_2_rounded,
+                      color: Colors.white, size: 40),
+                ),
+                const SizedBox(height: AppDimensions.spaceM),
+                Text(AppStrings.appName, style: AppTextStyles.heading1),
+                const SizedBox(height: 4),
+                Text(AppStrings.appTagline, style: AppTextStyles.bodyText),
+                const SizedBox(height: 4),
+                Text('Version 1.0.0', style: AppTextStyles.caption),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppDimensions.spaceL),
+          _SectionCard(
+            title: 'Technologies Used',
+            child: Column(
+              children: const [
+                _InfoTile(
+                    icon: Icons.flutter_dash_rounded,
+                    label: 'Flutter SDK',
+                    value: '3.x'),
+                _InfoTile(
+                    icon: Icons.storage_rounded,
+                    label: 'Local Database',
+                    value: 'Hive'),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppDimensions.spaceM),
+          _SectionCard(
+            title: AppStrings.developedBy,
+            child: const _InfoTile(
+              icon: Icons.code_rounded,
+              label: 'Project Team',
+              value: 'See below',
+            ),
+          ),
+          const SizedBox(height: AppDimensions.spaceM),
+          Text(AppStrings.teamTitle, style: AppTextStyles.heading2),
+          const SizedBox(height: AppDimensions.spaceS),
+          ...teamMembers.map((member) => _TeamMemberCard(member: member)),
+        ],
+      ),
+    );
+  }
+}
+
+class _SectionCard extends StatelessWidget {
+  final String title;
+  final Widget child;
+  const _SectionCard({required this.title, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(AppDimensions.cardPadding),
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardTheme.color,
+        borderRadius: BorderRadius.circular(AppDimensions.cardRadius),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: AppTextStyles.cardTitle),
+          const SizedBox(height: AppDimensions.spaceS),
+          child,
+        ],
+      ),
+    );
+  }
+}
+
+class _InfoTile extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final String value;
+  const _InfoTile(
+      {required this.icon, required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        children: [
+          Icon(icon, size: AppDimensions.iconM, color: AppColors.primary),
+          const SizedBox(width: AppDimensions.spaceS),
+          Expanded(child: Text(label, style: AppTextStyles.bodyText)),
+          Text(value,
+              style:
+                  AppTextStyles.bodyText.copyWith(fontWeight: FontWeight.w600)),
+        ],
+      ),
+    );
+  }
+}
+
+class _TeamMemberCard extends StatelessWidget {
+  final TeamMember member;
+  const _TeamMemberCard({required this.member});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: AppDimensions.spaceS),
+      padding: const EdgeInsets.all(AppDimensions.cardPadding),
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardTheme.color,
+        borderRadius: BorderRadius.circular(AppDimensions.cardRadius),
+      ),
+      child: Row(
+        children: [
+          CircleAvatar(
+            radius: 24,
+            backgroundColor: AppColors.primary.withOpacity(0.1),
+            child: Text(
+              member.name.isNotEmpty ? member.name[0].toUpperCase() : '?',
+              style: const TextStyle(
+                  color: AppColors.primary, fontWeight: FontWeight.w700),
+            ),
+          ),
+          const SizedBox(width: AppDimensions.spaceM),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(member.name, style: AppTextStyles.cardTitle),
+                Text('${member.role} • ${member.studentId}',
+                    style: AppTextStyles.caption),
+                if (member.email != null)
+                  Text(member.email!,
+                      style: AppTextStyles.caption
+                          .copyWith(color: AppColors.primary)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

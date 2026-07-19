@@ -1,36 +1,34 @@
 import 'package:flutter/material.dart';
 
-import 'screens/home_screen.dart';
-import 'services/hive_service.dart';
-import 'utils/app_constants.dart';
+import 'core/constants/app_strings.dart';
+import 'core/theme/app_theme.dart';
+import 'core/theme/theme_controller.dart';
+import 'screens/splash/splash_screen.dart';
+import 'services/note_service.dart';
 
 Future<void> main() async {
-  // Required because we call an async Hive init before runApp.
   WidgetsFlutterBinding.ensureInitialized();
-
-  // Initialize Hive, register the Note adapter, and open the notes box.
-  await HiveService.instance.init();
-
-  runApp(const SimpleNotesApp());
+  await NoteService.instance.init();
+  runApp(const PremiumNotesApp());
 }
 
-class SimpleNotesApp extends StatelessWidget {
-  const SimpleNotesApp({super.key});
+class PremiumNotesApp extends StatelessWidget {
+  const PremiumNotesApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: AppConstants.appTitle,
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorSchemeSeed: Colors.indigo,
-        appBarTheme: const AppBarTheme(centerTitle: true, elevation: 0),
-        inputDecorationTheme: const InputDecorationTheme(
-          filled: true,
-        ),
-      ),
-      home: const HomeScreen(),
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: ThemeController.themeMode,
+      builder: (context, themeMode, _) {
+        return MaterialApp(
+          title: AppStrings.appName,
+          debugShowCheckedModeBanner: false,
+          themeMode: themeMode,
+          theme: AppTheme.lightTheme,
+          darkTheme: AppTheme.darkTheme,
+          home: const SplashScreen(),
+        );
+      },
     );
   }
 }
