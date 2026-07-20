@@ -34,7 +34,6 @@ migrate_working_dir/
 # that specific file below instead of the whole folder.
 # =====================================================
 #.vscode/
-.vscode/settings.json
 
 # =====================================================
 # Flutter / Dart / Pub related
@@ -112,8 +111,6 @@ android/key.properties
 # or any secret, put them in a git-ignored file and share
 # via a secure channel (not git) — e.g.:
 # =====================================================
-.env
-.env.*
 android/app/google-services.json
 ios/Runner/GoogleService-Info.plist
 
@@ -124,3 +121,5 @@ ios/Runner/GoogleService-Info.plist
 # icons), so nothing to ignore there. Only ignore the tool's
 # temp cache if any is produced locally.
 # =====================================================
+config.bat
+node_modules

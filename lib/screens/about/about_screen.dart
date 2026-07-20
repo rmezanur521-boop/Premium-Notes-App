@@ -21,18 +21,32 @@ class TeamMember {
 
 const List<TeamMember> teamMembers = [
   TeamMember(
-    name: 'Member Name 1',
-    studentId: 'ID-0001',
-    role: 'Developer',
-    email: 'member1@example.com',
+    name: 'Nahida Mohosen',
+    studentId: 'Roll: 789830',
+    role: '',
+    email: 'nahida6236@gmail.com',
   ),
   TeamMember(
-    name: 'Member Name 2',
-    studentId: 'ID-0002',
-    role: 'Designer',
-    email: 'member2@example.com',
+    name: 'Fathama AKter Nory',
+    studentId: 'Roll: 789831',
+    role: '',
+    email: 'nory48632@gmail.com',
   ),
-  TeamMember(name: 'Member Name 3', studentId: 'ID-0003', role: 'Tester'),
+  TeamMember(
+      name: 'Than Than One Rakhine Nane',
+      studentId: 'Roll: 789837',
+      role: '',
+      email: 'nenerakhine@gmail.com'),
+  TeamMember(
+      name: 'Sumaia Akter',
+      studentId: 'Roll: 789823',
+      role: '',
+      email: 'sanjida3118@gmail.com'),
+  TeamMember(
+      name: 'Moly Rakhine',
+      studentId: 'Roll: 789808',
+      role: '',
+      email: 'mollyrakhine103@gmail.com'),
 ];
 
 class AboutScreen extends StatelessWidget {
@@ -95,8 +109,8 @@ class AboutScreen extends StatelessWidget {
             title: AppStrings.developedBy,
             child: const _InfoTile(
               icon: Icons.code_rounded,
-              label: 'Project Team',
-              value: 'See below',
+              label: 'Code Queens Team',
+              value: '',
             ),
           ),
           const SizedBox(height: AppDimensions.spaceM),
@@ -123,14 +137,12 @@ class _SectionCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Theme.of(context).cardTheme.color,
         borderRadius: BorderRadius.circular(AppDimensions.cardRadius),
-        border: isDark
-            ? Border.all(color: Colors.white.withOpacity(0.07))
-            : null,
+        border:
+            isDark ? Border.all(color: Colors.white.withOpacity(0.07)) : null,
         boxShadow: [
           BoxShadow(
-            color: isDark
-                ? AppColors.cardShadowDark
-                : AppColors.cardShadowLight,
+            color:
+                isDark ? AppColors.cardShadowDark : AppColors.cardShadowLight,
             blurRadius: 16,
             offset: const Offset(0, 6),
           ),
@@ -192,14 +204,12 @@ class _TeamMemberCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Theme.of(context).cardTheme.color,
         borderRadius: BorderRadius.circular(AppDimensions.cardRadius),
-        border: isDark
-            ? Border.all(color: Colors.white.withOpacity(0.07))
-            : null,
+        border:
+            isDark ? Border.all(color: Colors.white.withOpacity(0.07)) : null,
         boxShadow: [
           BoxShadow(
-            color: isDark
-                ? AppColors.cardShadowDark
-                : AppColors.cardShadowLight,
+            color:
+                isDark ? AppColors.cardShadowDark : AppColors.cardShadowLight,
             blurRadius: 16,
             offset: const Offset(0, 6),
           ),
